@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>学业大管家 - 学生学习、教师备课、家长陪伴</title>
+    <meta name="description" content="学生拆题练习、作文修改与考后复盘，教师分层改题、变式命题与讲评，家长报告解读、共情练习与日常陪学。">
+    <link rel="stylesheet" href="src/styles/landing.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="src/styles/app.css">
+</head>
+<body class="bg-[#ffffff] text-[#0f172a] antialiased overflow-x-clip">
+
+    <div id="scroll-down-hint" class="pointer-events-none fixed bottom-3 left-1/2 text-slate-400/55 transition-opacity duration-300" style="z-index: 2147483647;" aria-hidden="true">
+        <svg class="h-20 w-20 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M24 6v32M12 26l12 12 12-12"/>
+        </svg>
+    </div>
+
+    <!-- ================= 1. 顶部导航栏 ================= -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <img src="public/assets/logo.png" alt="学业大管家智能体" class="h-11 w-11 object-contain">
+                <span class="text-xl font-extrabold tracking-tight text-[#0f172a]">学业大管家 <span class="text-[#2563eb]">智能体</span></span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-[#64748b]">
+                <a href="#features" class="hover:text-[#0f172a] transition-colors">学生学习</a>
+                <a href="#scroll-track" class="hover:text-[#0f172a] transition-colors">功能预览</a>
+                <a href="#scenarios" class="hover:text-[#0f172a] transition-colors">教师备课</a>
+                <a href="#family" class="hover:text-[#0f172a] transition-colors">家长陪伴</a>
+            </div>
+
+            <div id="nav-actions" class="flex items-center gap-3">
+                <button id="mobile-menu-toggle" type="button" class="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[#dbeafe] bg-white/80 text-[#0f172a] shadow-sm shadow-slate-900/5" aria-label="打开页面导航" aria-expanded="false" aria-controls="mobile-menu-panel">
+                    <span class="flex w-5 flex-col gap-[4px]">
+                        <span class="menu-line block h-[2px] w-full rounded-full bg-current"></span>
+                        <span class="menu-line block h-[2px] w-full rounded-full bg-current"></span>
+                        <span class="menu-line block h-[2px] w-full rounded-full bg-current"></span>
+                    </span>
+                </button>
+                <a id="nav-login-button" href="app.html" class="group relative px-6 py-2.5 font-semibold text-white rounded-full bg-[#0f172a] hover:bg-[#2563eb] transition-all shadow-lg shadow-slate-900/10 overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        进入系统
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div id="mobile-menu-panel" class="md:hidden absolute left-4 right-4 top-[72px] z-50">
+            <div class="rounded-3xl border border-[#dbeafe] bg-white/95 p-3 shadow-2xl shadow-slate-900/12 backdrop-blur-xl">
+                <a href="#features" class="mobile-menu-link flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-[#0f172a] transition-colors hover:bg-[#eff6ff]">学生学习 <span class="text-[#2563eb]">01</span></a>
+                <a href="#scroll-track" class="mobile-menu-link flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-[#0f172a] transition-colors hover:bg-[#eff6ff]">功能预览 <span class="text-[#2563eb]">02</span></a>
+                <a href="#scenarios" class="mobile-menu-link flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-[#0f172a] transition-colors hover:bg-[#eff6ff]">教师备课 <span class="text-[#2563eb]">03</span></a>
+                <a href="#family" class="mobile-menu-link flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-[#0f172a] transition-colors hover:bg-[#eff6ff]">家长陪伴 <span class="text-[#2563eb]">04</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= 2. 首屏 (Hero Section) ================= -->
+    <section class="relative overflow-hidden bg-[#ffffff] pt-36 pb-24 md:pt-44 md:pb-32 z-20">
+        <div class="absolute inset-x-0 top-0 h-px bg-[#e2e8f0]"></div>
+        <div class="absolute left-1/2 top-14 h-[520px] w-[1200px] -translate-x-1/2 rounded-full bg-[#dbeafe]/70 blur-3xl pointer-events-none"></div>
+        <div class="relative mx-auto max-w-7xl px-6">
+            <div class="max-w-5xl fade-up-element">
+                <p class="mb-7 text-sm font-bold uppercase tracking-[0.28em] text-[#2563eb]">为学生、老师与家长准备的 AI 学业助手</p>
+                <h1 class="text-5xl font-extrabold leading-[1.05] tracking-tight text-[#0f172a] md:text-7xl">
+                    学生会学，
+                    <span class="block text-[#2563eb]">老师好教，家长会陪。</span>
+                </h1>
+                <p class="mt-8 max-w-3xl text-lg font-medium leading-8 text-[#64748b] md:text-xl">
+                    学生用它拆题、练习、改作文、找错因。老师用它分析知识点、按难易改题、生成变式。家长用它看懂测评报告、练习沟通、找到日常陪学的方法。从一个实际问题开始，拿到可以继续做下去的步骤。
+                </p>
+                <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+                    <a href="app.html" class="inline-flex items-center justify-center rounded-full bg-[#0f172a] px-7 py-4 text-base font-bold text-white shadow-xl shadow-slate-900/15 transition-colors hover:bg-[#2563eb]">
+                        进入系统
+                    </a>
+                    <button class="inline-flex items-center justify-center gap-2 rounded-full border border-[#cbd5e1] bg-[#f8fafc]/70 px-7 py-4 text-base font-bold text-[#334155] shadow-sm transition-colors hover:bg-white" data-scroll-target="features">
+                        了解功能
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-16 grid gap-8 border-y border-[#e2e8f0]/70 py-8 text-[#334155] md:grid-cols-3 fade-up-element">
+                <a href="#features" class="hero-audience"><p class="text-3xl font-extrabold text-[#0f172a]">学生学习</p><p class="mt-2 text-sm leading-6 text-[#64748b]">解题引导、作文点评、记忆方法、在线练习与考后复盘。</p></a>
+                <a href="#scenarios" class="hero-audience"><p class="text-3xl font-extrabold text-[#0f172a]">教师备课</p><p class="mt-2 text-sm leading-6 text-[#64748b]">拆知识点、找易错点，做分层改编与变式命题。</p></a>
+                <a href="#family" class="hero-audience"><p class="text-3xl font-extrabold text-[#0f172a]">家长陪伴</p><p class="mt-2 text-sm leading-6 text-[#64748b]">看懂报告、练习共情，按日常任务选择陪学工具。</p></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. 核心视差滚动动画区 ================= -->
+    <div id="scroll-track" class="h-[2100vh] w-full relative bg-slate-50 border-t border-slate-200">
+        <div class="pointer-events-none absolute left-0 right-0 top-0 z-40 h-44 bg-gradient-to-b from-white via-white/85 to-transparent"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 right-0 z-40 h-44 bg-gradient-to-t from-white via-white/85 to-transparent"></div>
+
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0 mask-fade-y">
+            <!-- 科技网格 -->
+            <div class="absolute inset-0 opacity-70" style="background-image: linear-gradient(#94a3b8 1px, transparent 1px), linear-gradient(90deg, #94a3b8 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+            <!-- 发光氛围球 -->
+            <div class="absolute top-[10%] left-[10%] w-[600px] h-[600px] bg-blue-400/20 rounded-full blur-[120px]"></div>
+            <div class="absolute top-[40%] right-[5%] w-[800px] h-[800px] bg-indigo-400/20 rounded-full blur-[140px]"></div>
+            <div class="absolute top-[75%] left-[15%] w-[700px] h-[700px] bg-purple-400/20 rounded-full blur-[130px]"></div>
+
+            <!-- ====== 动态打字机效果显示的 6 处学科公式 ====== -->
+            <!-- 左侧公式组 -->
+            <div class="absolute top-[12%] left-[8%] text-blue-600/30 text-3xl md:text-5xl font-serif font-bold whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type1, 0)*100%) 0 0);">
+                f(x) = ∫₀^∞ e^{-x²} dx = √π / 2
+            </div>
+            <div class="absolute top-[40%] left-[5%] text-indigo-600/30 text-2xl md:text-4xl font-serif whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type2, 0)*100%) 0 0);">
+                iℏ ∂Ψ/∂t = ĤΨ
+            </div>
+            <div class="absolute top-[75%] left-[8%] text-purple-600/30 text-4xl md:text-6xl font-serif font-bold whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type3, 0)*100%) 0 0);">
+                e^{iπ} + 1 = 0
+            </div>
+
+            <!-- 右侧公式组 -->
+            <div class="absolute top-[18%] right-[8%] text-indigo-600/30 text-2xl md:text-4xl font-serif whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type4, 0)*100%) 0 0);">
+                F(ω) = ∫ f(t) e^{-iωt} dt
+            </div>
+            <div class="absolute top-[50%] right-[6%] text-blue-600/30 text-3xl md:text-5xl font-serif whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type5, 0)*100%) 0 0);">
+                ∇ × B = μ₀J + μ₀ε₀ ∂E/∂t
+            </div>
+            <div class="absolute top-[82%] right-[10%] text-purple-600/30 text-2xl md:text-4xl font-serif whitespace-nowrap" style="clip-path: inset(0 calc(100% - var(--p-type6, 0)*100%) 0 0);">
+                E = mc²
+            </div>
+
+            <!-- ====== 两条跟随背景滚动的函数图像 ====== -->
+            <svg class="absolute left-0 right-0 top-[6%] h-[520px] w-full pointer-events-none opacity-45" viewBox="0 0 1600 520" preserveAspectRatio="none">
+                <path d="M -120 310 C 220 80 520 450 850 250 S 1260 120 1720 330" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2200" style="stroke-dashoffset: calc(2200 - var(--p-graph1, 0) * 2200)" />
+            </svg>
+            <svg class="absolute left-0 right-0 top-[58%] h-[560px] w-full pointer-events-none opacity-40" viewBox="0 0 1600 560" preserveAspectRatio="none">
+                <path d="M -140 360 Q 280 540 670 300 T 1740 410" fill="none" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2400" style="stroke-dashoffset: calc(2400 - var(--p-graph2, 0) * 2400)" />
+            </svg>
+
+            <!-- 分布在滚动过程里的轻量背景元素 -->
+            <div class="absolute left-[12%] top-[28%] rounded-2xl border border-blue-200/70 bg-white/45 px-4 py-3 text-sm font-semibold text-blue-700/55 shadow-sm backdrop-blur-sm">
+                学习路线
+            </div>
+            <div class="absolute right-[12%] top-[34%] h-20 w-28 rounded-xl border border-slate-300/70 bg-white/35 p-3 shadow-sm backdrop-blur-sm">
+                <div class="mb-2 h-2 w-16 rounded-full bg-slate-400/40"></div>
+                <div class="mb-2 h-2 w-20 rounded-full bg-blue-400/35"></div>
+                <div class="h-2 w-12 rounded-full bg-indigo-400/35"></div>
+            </div>
+            <div class="absolute left-[9%] top-[52%] flex items-center gap-3 text-blue-700/35">
+                <span class="h-3 w-3 rounded-full bg-blue-500/40"></span>
+                <span class="h-px w-24 bg-blue-500/25"></span>
+                <span class="font-mono text-sm">知识点定位</span>
+            </div>
+            <div class="absolute right-[10%] top-[72%] rounded-2xl border border-indigo-200/70 bg-white/45 px-4 py-3 text-sm font-semibold text-indigo-700/50 shadow-sm backdrop-blur-sm">
+                错题回顾
+            </div>
+            <div class="absolute left-[16%] top-[87%] grid grid-cols-3 gap-2 opacity-45">
+                <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+                <span class="h-2 w-2 rounded-full bg-purple-500"></span>
+                <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+                <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+                <span class="h-2 w-2 rounded-full bg-purple-400"></span>
+            </div>
+
+            <div class="prompt-float prompt-type-a absolute left-[7%] top-[22%] whitespace-nowrap font-serif text-3xl md:text-5xl font-bold text-blue-600/40">
+                提问 → 精讲 → 练习 → 提升
+            </div>
+            <div class="prompt-float prompt-type-b absolute right-[6%] top-[62%] whitespace-nowrap font-serif text-2xl md:text-4xl text-indigo-600/40">
+                题目 · 作文 · 资料 · 检测
+            </div>
+            <div class="prompt-float absolute left-[10%] top-[76%] whitespace-nowrap font-serif text-4xl md:text-6xl font-bold text-purple-600/30" style="clip-path: inset(0 calc(100% - var(--p-prompt-in, 0) * 100%) 0 0);">
+                全程陪伴 / 高效复盘
+            </div>
+
+        </div>
+
+        <!-- Sticky 容器 -->
+        <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center p-6 z-10 pt-20 relative">
+            <!-- 旁白标题 -->
+            <div class="text-center pointer-events-none opacity-0 transition-opacity duration-700 mb-6 shrink-0 z-50" id="scroll-hint">
+                <p class="text-blue-600 font-bold tracking-widest text-xs uppercase mb-2">Learning Flow</p>
+                <h2 id="hint-title" class="text-2xl md:text-4xl text-slate-800 font-extrabold tracking-tight drop-shadow-md transition-all duration-500">
+                    看见一次学习任务如何被完成
+                </h2>
+            </div>
+
+            <div id="svg-container" class="relative w-full max-w-[1200px] h-[620px] flex items-center justify-center z-20">
+                <div id="pc-copy-panel" class="absolute left-0 top-1/2 z-40 w-[260px] md:w-[330px] pointer-events-none">
+                    <div id="pc-copy-content">
+                        <h3 id="pc-copy-title" class="text-2xl md:text-3xl font-extrabold leading-tight text-slate-900 drop-shadow-sm">一道题，找到学习的起点</h3>
+                        <p id="pc-copy-body" class="mt-4 text-sm font-medium leading-7 text-slate-600">
+                            学生梳理解题思路，老师拆出知识点与易错点，家长也能带着孩子的问题一起找到引导方法。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ================= 电脑端 SVG ================= -->
+                <div id="desktop-wrapper" class="absolute w-[900px]">
+                    <div id="mac-bar" class="h-10 bg-slate-50/90 backdrop-blur border-b border-slate-200 rounded-t-[22px] flex items-center px-5 gap-2 absolute top-0 left-0 right-0 z-30 shadow-sm">
+                        <div class="w-3 h-3 rounded-full bg-red-400 border border-red-500/20"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-400 border border-amber-500/20"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-400 border border-green-500/20"></div>
+                        <div class="ml-auto text-[10px] font-semibold text-slate-500 tracking-wider">学业大管家学习工作台</div>
+                    </div>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" class="w-full h-auto block" overflow="visible">
+                        <defs>
+                            <filter id="shadow-container" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="25" stdDeviation="25" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+                            <filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.05"/></filter>
+                            <filter id="shadow-blue" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3b82f6" flood-opacity="0.15"/></filter>
+                            <clipPath id="screen-clip"><rect x="1" y="1" width="898" height="618" rx="23" /></clipPath>
+                        </defs>
+
+                        <rect id="svg-bg" x="1" y="1" width="898" height="618" rx="23" fill="#ffffff" filter="url(#shadow-container)" />
+                        <!-- 蓝色描边在内容构建后自然消失，不再碍眼 -->
+                        <rect id="svg-border" x="1" y="1" width="898" height="618" rx="23" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+                        <!-- 浅灰色底框永远存在 -->
+                        <rect id="svg-bg" x="1" y="1" width="898" height="618" rx="23" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <g clip-path="url(#screen-clip)">
+                            <!-- 侧边栏 -->
+                            <g id="anim-sidebar">
+                                <rect width="240" height="620" fill="#f8fafc" />
+                                <line x1="240" y1="0" x2="240" y2="620" stroke="#f1f5f9" stroke-width="1.5" />
+                                <rect x="24" y="60" width="36" height="36" rx="10" fill="#3b82f6" />
+                                <rect x="72" y="68" width="100" height="10" rx="5" fill="#1e293b" />
+                                <rect x="72" y="82" width="60" height="6" rx="3" fill="#94a3b8" />
+                                <rect x="20" y="120" width="200" height="44" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+                                <circle cx="40" cy="142" r="6" fill="#3b82f6" />
+                                <rect x="56" y="138" width="70" height="8" rx="4" fill="#2563eb" />
+                                <circle cx="200" cy="142" r="10" fill="#bfdbfe" />
+                                <rect x="24" y="196" width="50" height="8" rx="4" fill="#cbd5e1" />
+                                <rect x="12" y="216" width="216" height="48" rx="10" fill="#ffffff" filter="url(#shadow-sm)"/>
+                                <rect x="28" y="236" width="140" height="8" rx="4" fill="#475569" />
+                                <rect x="12" y="272" width="216" height="44" rx="10" fill="transparent" />
+                                <rect x="28" y="290" width="100" height="8" rx="4" fill="#94a3b8" />
+                                <line x1="20" y1="520" x2="220" y2="520" stroke="#f1f5f9" stroke-width="1" />
+                                <circle cx="38" cy="564" r="16" fill="#e2e8f0" />
+                                <rect x="66" y="556" width="60" height="6" rx="3" fill="#475569" />
+                                <rect x="66" y="568" width="40" height="4" rx="2" fill="#cbd5e1" />
+                            </g>
+                            <!-- 导航 -->
+                            <g id="anim-header">
+                                <rect x="240" y="40" width="660" height="64" fill="#ffffff" fill-opacity="0.95" />
+                                <rect x="470" y="58" width="160" height="30" rx="15" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1"/>
+                                <circle cx="490" cy="73" r="6" fill="#3b82f6" />
+                                <rect x="506" y="69" width="90" height="8" rx="4" fill="#475569" />
+                                <line x1="240" y1="104" x2="900" y2="104" stroke="#f1f5f9" stroke-width="1.5" />
+                                <rect x="740" y="62" width="22" height="22" rx="6" fill="#fef2f2" />
+                                <rect x="774" y="62" width="22" height="22" rx="6" fill="#eff6ff" />
+                                <rect x="808" y="62" width="22" height="22" rx="6" fill="#f0fdf4" />
+                                <rect x="842" y="62" width="22" height="22" rx="6" fill="#f8fafc" />
+                            </g>
+                            <!-- 用户气泡 -->
+                            <g id="anim-msg1">
+                                <rect x="580" y="140" width="260" height="64" rx="16" fill="#2563eb" filter="url(#shadow-blue)" />
+                                <circle cx="870" cy="150" r="14" fill="#e2e8f0" />
+                                <rect x="600" y="160" width="220" height="8" rx="4" fill="#bfdbfe" />
+                                <rect x="600" y="178" width="130" height="8" rx="4" fill="#93c5fd" />
+                            </g>
+                            <!-- AI 思考与工具调用 -->
+                            <g id="anim-msg2">
+                                <circle cx="280" cy="240" r="16" fill="#eff6ff" />
+                                <rect x="272" y="232" width="16" height="16" rx="4" fill="#3b82f6" />
+                                <rect x="310" y="230" width="340" height="100" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5" />
+                                <rect x="326" y="246" width="120" height="8" rx="4" fill="#94a3b8" />
+                                <rect x="326" y="270" width="16" height="16" rx="4" fill="#dcfce7" />
+                                <rect x="352" y="274" width="200" height="8" rx="4" fill="#cbd5e1" />
+                                <rect x="326" y="298" width="16" height="16" rx="4" fill="#e0e7ff" />
+                                <rect x="352" y="302" width="140" height="8" rx="4" fill="#cbd5e1" />
+                            </g>
+                            <!-- AI 回复正文 (使用柱状图) -->
+                            <g id="anim-msg3">
+                                <rect x="310" y="350" width="530" height="170" rx="16" fill="#ffffff" filter="url(#shadow-sm)" />
+                                <rect x="334" y="374" width="240" height="8" rx="4" fill="#475569" />
+                                <rect x="334" y="394" width="480" height="8" rx="4" fill="#94a3b8" />
+                                <rect x="334" y="414" width="420" height="8" rx="4" fill="#94a3b8" />
+                                <rect x="334" y="444" width="480" height="60" rx="8" fill="#f8fafc" />
+                                <rect x="360" y="474" width="20" height="20" rx="2" fill="#93c5fd" />
+                                <rect x="390" y="460" width="20" height="34" rx="2" fill="#3b82f6" />
+                                <rect x="420" y="484" width="20" height="10" rx="2" fill="#93c5fd" />
+                                <rect x="450" y="454" width="20" height="40" rx="2" fill="#2563eb" />
+                                <rect x="480" y="468" width="20" height="26" rx="2" fill="#93c5fd" />
+                                <line x1="344" y1="494" x2="520" y2="494" stroke="#e2e8f0" stroke-width="1.5" />
+                            </g>
+                            <!-- 底部输入框 -->
+                            <g id="anim-input">
+                                <rect x="240" y="520" width="660" height="130" fill="url(#bottom-fade)" />
+                                <rect x="280" y="530" width="580" height="64" rx="32" fill="#ffffff" filter="url(#shadow-sm)" stroke="#e2e8f0" stroke-width="1" />
+                                <circle cx="316" cy="562" r="16" fill="#f8fafc" />
+                                <path d="M312 562 h8 M316 558 v8" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="356" cy="562" r="16" fill="#f8fafc" />
+                                <rect x="390" y="558" width="200" height="8" rx="4" fill="#cbd5e1" />
+                                <circle cx="820" cy="562" r="22" fill="#2563eb" />
+                                <path d="M812 556 l12 -4 l-3 12 l-3 -4 l-4 3 v-5 z" fill="#ffffff" />
+                            </g>
+                        </g>
+                        <defs><linearGradient id="bottom-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0" /><stop offset="100%" stop-color="#ffffff" stop-opacity="1" /></linearGradient></defs>
+                    </svg>
+                </div>
+
+                <!-- ================= 手机端 SVG ================= -->
+                <div id="mobile-wrapper" class="absolute w-[340px]">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 620" class="w-full h-auto block" overflow="visible">
+                        <defs>
+                            <clipPath id="mob-clip"><rect x="2" y="2" width="336" height="616" rx="36" /></clipPath>
+                            <filter id="shadow-mob" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#0f172a" flood-opacity="0.15"/></filter>
+                            <filter id="shadow-input" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-4" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.05"/></filter>
+                        </defs>
+
+                        <!-- 手机外壳描边与背景填充，高度与 PC 绝对一致 -->
+                        <rect id="mob-bg" x="2" y="2" width="336" height="616" rx="36" fill="#ffffff" filter="url(#shadow-mob)" />
+                        <!-- 手机边框在组装完毕后同样淡去蓝色 -->
+                        <rect id="mob-border" x="2" y="2" width="336" height="616" rx="36" fill="none" stroke="#3b82f6" stroke-width="4" />
+                        <rect id="mob-bg" x="2" y="2" width="336" height="616" rx="36" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+                        <g clip-path="url(#mob-clip)">
+                            <!-- 手机顶部导航栏 -->
+                            <g id="mob-header">
+                                <!-- 状态栏占位 -->
+                                <rect x="20" y="14" width="40" height="12" rx="6" fill="#e2e8f0" />
+                                <rect x="240" y="16" width="10" height="8" rx="2" fill="#cbd5e1" />
+                                <rect x="255" y="14" width="14" height="10" rx="3" fill="#cbd5e1" />
+                                <rect x="274" y="14" width="18" height="10" rx="3" fill="#cbd5e1" />
+                                <rect x="296" y="14" width="24" height="10" rx="3" fill="#94a3b8" />
+
+                                <!-- App Header -->
+                                <line x1="0" y1="80" x2="340" y2="80" stroke="#f1f5f9" stroke-width="1.5" />
+                                <rect x="16" y="44" width="20" height="20" rx="4" fill="none" stroke="#64748b" stroke-width="2" />
+                                <line x1="20" y1="44" x2="20" y2="64" stroke="#64748b" stroke-width="2" />
+
+                                <rect x="80" y="48" width="120" height="12" rx="6" fill="#334155" />
+
+                                <circle cx="220" cy="54" r="8" fill="#f1f5f9" />
+                                <circle cx="250" cy="54" r="8" fill="#f1f5f9" />
+                                <circle cx="280" cy="54" r="8" fill="#f1f5f9" />
+                                <circle cx="310" cy="54" r="8" fill="#f1f5f9" />
+                            </g>
+
+                            <!-- 移动端气泡 1: 用户的提问 -->
+                            <g id="mob-msg1">
+                                <!-- 整体框完全控制在 340 宽度内，避免裁切 -->
+                                <rect x="120" y="100" width="200" height="50" rx="16" fill="#2563eb" filter="url(#shadow-blue)" />
+                                <rect x="140" y="116" width="160" height="6" rx="3" fill="#bfdbfe" />
+                                <rect x="140" y="130" width="100" height="6" rx="3" fill="#93c5fd" />
+                            </g>
+
+                            <!-- 移动端气泡 2: AI 的思考区 -->
+                            <g id="mob-msg2">
+                                <circle cx="36" cy="186" r="12" fill="#eff6ff" />
+                                <rect x="30" y="180" width="12" height="12" rx="2" fill="#3b82f6" />
+
+                                <rect x="56" y="170" width="260" height="100" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5" />
+                                <rect x="76" y="186" width="80" height="6" rx="3" fill="#94a3b8" />
+                                <rect x="76" y="206" width="16" height="16" rx="4" fill="#dcfce7" />
+                                <rect x="100" y="210" width="140" height="6" rx="3" fill="#cbd5e1" />
+                                <rect x="76" y="234" width="16" height="16" rx="4" fill="#e0e7ff" />
+                                <rect x="100" y="238" width="100" height="6" rx="3" fill="#cbd5e1" />
+                            </g>
+
+                            <!-- 移动端气泡 3: AI 的回复正文 (饼状图风格展示差异) -->
+                            <g id="mob-msg3">
+                                <rect x="56" y="280" width="260" height="160" rx="16" fill="#ffffff" filter="url(#shadow-sm)" />
+                                <rect x="76" y="300" width="220" height="6" rx="3" fill="#475569" />
+                                <rect x="76" y="316" width="180" height="6" rx="3" fill="#94a3b8" />
+
+                                <!-- 极简环形饼图 -->
+                                <g transform="translate(186, 376)">
+                                    <circle cx="0" cy="0" r="30" fill="none" stroke="#f1f5f9" stroke-width="16" />
+                                    <!-- 深蓝与亮蓝的数据段 -->
+                                    <circle cx="0" cy="0" r="30" fill="none" stroke="#3b82f6" stroke-width="16" stroke-dasharray="140 200" transform="rotate(-90)" />
+                                    <circle cx="0" cy="0" r="30" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-dasharray="40 200" stroke-dashoffset="-140" transform="rotate(-90)" />
+                                </g>
+
+                                <!-- 饼图旁边的图例 -->
+                                <rect x="76" y="350" width="12" height="12" rx="3" fill="#3b82f6" />
+                                <rect x="96" y="353" width="40" height="6" rx="3" fill="#64748b" />
+
+                                <rect x="76" y="370" width="12" height="12" rx="3" fill="#1e3a8a" />
+                                <rect x="96" y="373" width="30" height="6" rx="3" fill="#64748b" />
+
+                                <rect x="76" y="390" width="12" height="12" rx="3" fill="#e2e8f0" />
+                                <rect x="96" y="393" width="50" height="6" rx="3" fill="#64748b" />
+                            </g>
+
+                            <!-- 底部输入栏 (对位置进行了精确控制，完美容纳于 620 内) -->
+                            <g id="mob-input">
+                                <rect x="0" y="460" width="340" height="156" fill="url(#mob-bottom-fade)" />
+
+                                <rect x="16" y="500" width="308" height="90" rx="24" fill="#ffffff" filter="url(#shadow-input)" stroke="#e2e8f0" stroke-width="1.5" />
+                                <rect x="36" y="520" width="180" height="8" rx="4" fill="#cbd5e1" />
+
+                                <circle cx="44" cy="560" r="10" fill="none" stroke="#94a3b8" stroke-width="2" />
+                                <circle cx="76" cy="560" r="10" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+                                <rect x="100" y="546" width="100" height="28" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+                                <circle cx="116" cy="560" r="5" fill="#3b82f6" />
+                                <rect x="130" y="556" width="40" height="6" rx="3" fill="#64748b" />
+
+                                <circle cx="290" cy="560" r="20" fill="#2563eb" />
+                                <path d="M 282 554 L 298 548 L 294 564 L 290 558 L 286 562 Z" fill="#ffffff" />
+                            </g>
+
+                            <!-- Android/iOS 底部横线 -->
+                            <rect id="mob-home-indicator" x="110" y="600" width="120" height="4" rx="2" fill="#94a3b8" />
+                        </g>
+                        <defs>
+                            <linearGradient id="mob-bottom-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0" /><stop offset="100%" stop-color="#ffffff" stop-opacity="1" /></linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+            </div>
+
+            <div id="mobile-copy-panel" class="pointer-events-none absolute bottom-10 left-1/2 z-40 w-[calc(100%-2rem)] rounded-2xl border border-slate-200/80 bg-white/92 px-5 py-4 text-center shadow-xl shadow-slate-900/10 backdrop-blur">
+                <h3 id="mobile-copy-title" class="text-lg font-extrabold leading-tight text-slate-900">一道题，找到学习的起点</h3>
+                <p id="mobile-copy-body" class="mt-2 text-sm font-medium leading-6 text-slate-600">
+                    学生梳理解题思路，老师拆出知识点与易错点，家长也能带着孩子的问题一起找到引导方法。
+                </p>
+            </div>
+
+            <div id="prompt-scene" class="absolute left-1/2 top-1/2 z-30 w-[calc(100%-3rem)] max-w-6xl opacity-0 transition-none">
+                <div class="prompt-shell rounded-[22px] border border-slate-200 bg-white/95 p-6 md:p-7 backdrop-blur">
+                    <div class="min-h-[42px] text-lg md:text-2xl leading-relaxed text-slate-700">
+                        <span id="typed-prompt" class="align-middle text-slate-800"></span><span class="typing-caret"></span>
+                        <span id="prompt-placeholder" class="text-slate-400">输入题目内容、你的思考，或者直接传图...</span>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 text-slate-500">
+                            <button class="h-11 w-11 rounded-full hover:bg-slate-100 transition-colors flex items-center justify-center" aria-label="上传附件">
+                                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.48-8.48"/></svg>
+                            </button>
+                            <button class="h-11 w-11 rounded-full hover:bg-slate-100 transition-colors flex items-center justify-center" aria-label="语音输入">
+                                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+                            </button>
+                            <div class="h-8 w-px bg-slate-200"></div>
+                            <button class="h-12 rounded-xl border border-slate-200 bg-white px-4 shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-2 text-base font-medium text-slate-700">
+                                <svg class="h-5 w-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M9 8V5h6v3"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg>
+                                <span id="prompt-agent-label">题目解析神器</span>
+                                <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                        </div>
+
+                        <button id="prompt-send-button" class="relative h-14 overflow-hidden rounded-2xl bg-blue-600 px-7 text-lg font-semibold text-white hover:bg-blue-700 transition-colors flex items-center gap-2">
+                            <span id="send-ripple" class="pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 rounded-full bg-white"></span>
+                            <span class="relative z-10">发送</span>
+                            <svg class="relative z-10 h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="flow-cursor" class="pointer-events-none absolute left-1/2 top-1/2 z-50">
+                <svg class="h-12 w-12 text-slate-900" viewBox="0 0 48 48" fill="none">
+                    <path d="M13 8 L36 28 L25 30 L20 41 L13 8Z" fill="white" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div id="workspace-scene" class="absolute left-1/2 top-1/2 z-40 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15">
+                <div class="h-10 bg-slate-100 border-b border-slate-200 flex items-center justify-between px-4 text-sm text-slate-700">
+                    <div class="flex items-center gap-2"><span class="h-5 w-5 rounded bg-blue-100 border border-blue-200"></span>学业大管家智能体</div>
+                    <div class="flex gap-4 text-slate-500"><span>—</span><span>□</span><span>×</span></div>
+                </div>
+                <div class="grid h-[620px] grid-cols-[250px_1fr] bg-white">
+                    <aside class="border-r border-slate-200 bg-slate-50 p-5">
+                        <div class="mb-8 flex items-center gap-3">
+                            <img src="public/assets/logo.png" alt="学业大管家智能体" class="h-16 w-16 object-contain">
+                            <div>
+                                <div class="font-extrabold text-slate-900">学业大管家智能体</div>
+                                <div class="mt-2 inline-flex rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs text-blue-600">已激活授权</div>
+                            </div>
+                        </div>
+                        <div class="mb-3 flex items-center justify-between text-slate-500 font-bold"><span>历史对话</span><span>＋</span></div>
+                        <div class="space-y-2 text-sm text-slate-600">
+                            <div class="rounded-xl bg-blue-50 px-4 py-3 text-blue-600">新对话</div>
+                            <div class="rounded-xl bg-emerald-50 px-4 py-3 text-emerald-600">协作对话</div>
+                            <div class="mt-4 border-t border-slate-200 pt-4"></div>
+                            <div class="rounded-xl bg-slate-200 px-4 py-3 text-slate-700">分析一下题目</div>
+                            <div class="px-4 py-3">给我出一题初中选择题</div>
+                            <div class="px-4 py-3">请分析图片</div>
+                        </div>
+                    </aside>
+                    <main class="relative bg-white">
+                        <div class="h-16 border-b border-slate-200 flex items-center justify-center font-medium text-slate-700">题目解析神器</div>
+                        <div class="mx-auto max-w-3xl px-8 py-9">
+                            <div class="mb-8">
+                                <div class="mb-3 flex items-center gap-3 font-extrabold text-slate-900">
+                                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-500">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/>
+                                        </svg>
+                                    </span>
+                                    用户
+                                </div>
+                                <div class="rounded-2xl bg-slate-100 px-6 py-4 text-slate-700 shadow-inner">孩子说作业太多不想写，我应该怎么回应？</div>
+                            </div>
+                            <div>
+                                <div class="mb-4 flex items-center gap-3 font-extrabold text-slate-900"><img src="public/assets/logo.png" alt="学业大管家智能体" class="h-9 w-9 object-contain">共情练习</div>
+                                <div class="mb-5 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-blue-600 font-bold">思考过程 <span class="float-right text-slate-400 font-medium">3 步  ›</span></div>
+                                <div id="ai-stream-text" class="min-h-[230px] whitespace-pre-line text-lg leading-9 text-slate-700"></div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 4. 学生学习 ================= -->
+    <section id="features" class="bg-[#ffffff] py-28">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="max-w-3xl">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-[#2563eb]">学生学习</p>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#0f172a] md:text-6xl"><span class="audience-line">看懂题，</span>学会做题。</h2>
+                <p class="mt-7 text-lg leading-8 text-[#64748b]">课后有题卡住，复习不知道从哪开始，作文写完不知道怎么改。把眼前的材料和困惑带进来，先理清思路，再练习、修改与复盘。</p>
+            </div>
+            <div class="mt-16 divide-y divide-[#e2e8f0] border-y border-[#e2e8f0]">
+                <div class="grid gap-8 py-9 md:grid-cols-[0.7fr_1.3fr]"><h3 class="text-3xl font-extrabold text-[#0f172a]">卡住时，把思路理清楚</h3><div><p class="max-w-3xl text-lg leading-8 text-[#64748b]">拍下题目或输入自己的思考，通过追问梳理关键条件与解题思路。阅读理解、古文精读也能从具体问题入手，把没有想通的环节继续问下去。</p><p class="landing-tools"><span>理科思路分析</span><span>阅读理解（语文 / 英语）</span><span>古文精读私塾堂</span></p></div></div>
+                <div class="grid gap-8 py-9 md:grid-cols-[0.7fr_1.3fr]"><h3 class="text-3xl font-extrabold text-[#0f172a]">传资料，练知识点</h3><div><p class="max-w-3xl text-lg leading-8 text-[#64748b]">把课件或笔记里的知识点整理成填空与选择题，按基础、中等或挑战难度练习。提交后查看反馈，再结合错题继续巩固。记不住的内容也能尝试结构化标签与联想记忆。</p><p class="landing-tools"><span>知识点记忆助手</span><span>初级小测验</span><span>中等难度闯关</span><span>记忆宫殿建造师</span></p></div></div>
+                <div class="grid gap-8 py-9 md:grid-cols-[0.7fr_1.3fr]"><h3 class="text-3xl font-extrabold text-[#0f172a]">把作文点评变成修改清单</h3><div><p class="max-w-3xl text-lg leading-8 text-[#64748b]">提交自己的语文或英语作文，查看评分参考、具体点评和修改建议。对照范文学习结构与表达，再把可复用的句式和写作方法用到下一篇，中高考英语续写也有对应工具。</p><p class="landing-tools"><span>高考语文作文提分</span><span>高考英语作文续写提分</span><span>中考英语作文提分</span></p></div></div>
+                <div id="student-review" class="grid gap-8 py-9 md:grid-cols-[0.7fr_1.3fr]"><h3 class="text-3xl font-extrabold text-[#0f172a]">先找错因，再做同类题</h3><div><p class="max-w-3xl text-lg leading-8 text-[#64748b]">带着试卷图片复盘，逐题确认属于“不懂也不会”“虽懂但不会”还是“虽会但仍失分”。结合知识点整理下一步练习，用同类题检验是否真正弄懂。</p><p class="landing-tools"><span>考后错题归因分析</span><span>错题反思</span></p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. 教师备课 ================= -->
+    <section id="scenarios" class="bg-[#f8fafc] py-28">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-[0.28em] text-[#2563eb]">教师备课</p>
+                    <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#0f172a] md:text-6xl"><span class="block">拆清一道题，</span>备好一堂课。</h2>
+                    <div class="mt-12 border-y border-[#dbe3ef] py-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div><p class="text-4xl font-extrabold text-[#2563eb]">拆题</p><p class="mt-2 text-base font-extrabold text-[#0f172a]">分析知识点</p><p class="mt-2 text-sm leading-6 text-[#64748b]">拆出考查内容、关键条件与解题路径。</p></div>
+                            <div><p class="text-4xl font-extrabold text-[#2563eb]">定位</p><p class="mt-2 text-base font-extrabold text-[#0f172a]">找到易错点</p><p class="mt-2 text-sm leading-6 text-[#64748b]">梳理学生容易卡住、跳步或失分的环节。</p></div>
+                            <div><p class="text-4xl font-extrabold text-[#2563eb]">分层</p><p class="mt-2 text-base font-extrabold text-[#0f172a]">按难易改编</p><p class="mt-2 text-sm leading-6 text-[#64748b]">围绕同一原题，调整条件与思维要求。</p></div>
+                            <div><p class="text-4xl font-extrabold text-[#2563eb]">迁移</p><p class="mt-2 text-base font-extrabold text-[#0f172a]">生成变式题</p><p class="mt-2 text-sm leading-6 text-[#64748b]">比较变式与原题，整理可迁移的方法。</p></div>
+                        </div>
+                        <div class="mt-8 flex items-center gap-3 text-sm font-bold text-[#2563eb]"><span class="h-2 w-2 rounded-full bg-[#2563eb]"></span><span class="h-px flex-1 bg-[#bfdbfe]"></span><span>原题 → 拆解 → 分层 → 变式</span></div>
+                    </div>
+                </div>
+                <div class="space-y-10">
+                    <div><p class="text-sm font-bold text-[#2563eb]">备课时</p><h3 class="mt-2 text-2xl font-extrabold text-[#0f172a]">把一道题的教学重点拆清楚</h3><p class="mt-3 text-lg leading-8 text-[#64748b]">输入原题，结合知识点拆解、易错点分析和课标分析，整理讲解顺序与追问方向。备课时能先看清学生要用到哪些知识、可能在哪里断开思路。</p><p class="landing-tools"><span>知识点拆解并突破</span><span>易错点分析</span><span>对标课标分析</span></p></div>
+                    <div><p class="text-sm font-bold text-[#2563eb]">命题时</p><h3 class="mt-2 text-2xl font-extrabold text-[#0f172a]">同一知识点，准备不同层次的练习</h3><p class="mt-3 text-lg leading-8 text-[#64748b]">围绕原题按难易分层改编，改变条件、角度与知识组合。生成变式题并说明设计思路，便于按课堂目标选择和调整。</p><p class="landing-tools"><span>按难易分层改编</span><span>生成变式题</span><span>命题技术拆解</span></p></div>
+                    <div><p class="text-sm font-bold text-[#2563eb]">讲评时</p><h3 class="mt-2 text-2xl font-extrabold text-[#0f172a]">从一道题里，提炼一类题的方法</h3><p class="mt-3 text-lg leading-8 text-[#64748b]">把具体解法归纳成通用模型，对照真题分析适用条件，再设计后续练习。讲评可以延伸到思路验证和方法迁移。</p><p class="landing-tools"><span>通用模型提取</span><span>真题验证模型</span><span>理科思路分析</span></p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. 家长陪伴 ================= -->
+    <section id="family" class="bg-[#ffffff] py-28">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="max-w-3xl">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-[#2563eb]">家长陪伴</p>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#0f172a] md:text-6xl"><span class="audience-line">看懂孩子，</span>陪伴有方法。</h2>
+                <p class="mt-7 text-lg leading-8 text-[#64748b]">看不懂测评报告、说着说着就起冲突、陪作业不知道怎么引导。把具体情景带进来，从理解孩子到练习回应，再到今晚就能尝试的陪学方法。</p>
+            </div>
+            <div class="mt-14 grid gap-10 md:grid-cols-3">
+                <div class="border-t border-[#e2e8f0] pt-6"><h3 class="text-2xl font-extrabold text-[#0f172a]">看懂报告，找到陪伴的着力点</h3><p class="mt-4 leading-7 text-[#64748b]">完成个人资料问卷后查看个人报告，也可以带着已有测评报告提问。把报告里的内容转成需要关注的学习环节、日常表现和具体行动建议，再讨论怎样帮助孩子。</p><p class="landing-tools"><span>测评报告解读</span><span>潜力开发方案</span><span>行为背后的真相</span></p></div>
+                <div class="border-t border-[#e2e8f0] pt-6"><h3 class="text-2xl font-extrabold text-[#0f172a]">先练一段对话，再回到真实沟通</h3><p class="mt-4 leading-7 text-[#64748b]">描述一个真实情景，让智能体扮演孩子，练习怎样倾听、回应和追问，每轮都能得到点评。遇到情绪波动、拖延或启动困难，也可以一起寻找当下能迈出的小步骤。</p><p class="landing-tools"><span>共情练习</span><span>情绪急救包</span><span>告别拖延内耗</span><span>5秒启动器</span></p></div>
+                <div class="border-t border-[#e2e8f0] pt-6"><h3 class="text-2xl font-extrabold text-[#0f172a]">今晚的陪学任务，逐件找到帮手</h3><p class="mt-4 leading-7 text-[#64748b]">作文构思、题目引导可以按任务选择工具，语音模式下还能做背诵与听写练习。带着题目图片和复盘笔记做点评，厘清知识联系、思维路径与仍未想通的地方。</p><p class="landing-tools"><span>作文构思引导师</span><span>题目引导教练</span><span>背诵监督助手</span><span>报听写助手</span><span>复盘点评</span></p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="bg-[#0f172a] py-24 text-[#f8fafc]">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-[0.28em] text-[#e2e8f0]">立即体验</p>
+                    <h2 class="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">从今天要解决的问题开始。</h2>
+                </div>
+                <div>
+                    <p class="text-lg leading-8 text-[#e2e8f0]">带一道错题、一篇作文、一份备课材料，或一个沟通难题，选择适合的智能体开始。</p>
+                    <a href="app.html" class="mt-8 rounded-full bg-[#f8fafc] px-7 py-4 text-base font-extrabold text-[#0f172a] transition-colors hover:bg-[#dbeafe]">
+                        进入系统
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">学业大管家<br>学习有方法，成长有方向。</footer>
+
+    <!-- ================= 交互与动画脚本 ================= -->
+
+
+<script src="src/landing/motion.js"></script><script src="src/landing/navigation.js"></script></body>
+</html>

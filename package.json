@@ -1,0 +1,11 @@
+{
+  "name": "xydgj-agent-bata",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "学业大管家 Web 前端",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

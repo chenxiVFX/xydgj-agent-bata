@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>学业大管家 · 学习工作台</title>
+  <link rel="stylesheet" href="src/styles/app.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body class="workspace-body">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><img src="public/assets/logo.png" width="48" height="48" alt="学业大管家标志"><span>学业大管家<small>学业助手工作台</small></span></a>
+      <p class="sidebar-caption">学习工具</p>
+      <button class="agent selected" data-agent="题目引导教练">题目引导教练<span>从思路开始，一步步想清楚</span></button>
+      <button class="agent" data-agent="作文点评助手">作文点评助手<span>看见表达中的亮点</span></button>
+      <button class="agent" data-agent="学习复盘助手">学习复盘助手<span>把今天的收获留给明天</span></button>
+      <div class="sidebar-bottom"><span class="avatar">禾</span><div>星禾同学<small>学生用户</small></div><a href="index.html" aria-label="返回说明页">↗</a></div>
+    </aside>
+    <div class="workspace">
+      <header class="app-header">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="展开学习工具" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <span class="workspace-name">学习工作台</span>
+        <nav class="main-nav" aria-label="展示页面">
+          <a href="#chat" data-view="chat" aria-current="page">AI 对话</a>
+          <a href="#plan" data-view="plan">学习计划</a>
+          <a href="#questionnaire" data-view="questionnaire">问卷</a>
+          <a href="#report" data-view="report">我的报告</a>
+        </nav>
+      </header>
+      
+      <main id="main-content" tabindex="-1">
+        <section id="view-chat" class="view chat-view" aria-label="AI 对话">
+          <div class="chat-scroll" id="messages" aria-live="polite" aria-relevant="additions">
+            <div class="chat-intro"><span class="eyebrow">学会方法，也找到自己的节奏</span><h1>今天，想弄懂什么？</h1><p>带着一道题、一个想法，或者今天的学习安排开始。</p></div>
+            <div class="suggestions"><button data-prompt="这道方程题该从哪里开始思考？">一道题，先找到解题思路<span>↗</span></button><button data-prompt="帮我看看作文开头怎么更生动">一段文字，找到表达亮点<span>↗</span></button><button data-prompt="帮我安排今天的学习计划">一个目标，拆成小步行动<span>↗</span></button></div>
+          </div>
+          <form id="chat-form" class="composer"><label class="sr-only" for="chat-input">输入问题</label><textarea id="chat-input" maxlength="800" rows="2" placeholder="输入题目内容、你的想法，或者一个学习目标…"></textarea><div class="composer-bottom"><span class="agent-pill" id="active-agent">题目引导教练</span><button class="primary" id="send-button" type="submit">发送 <span aria-hidden="true">↑</span></button></div></form>
+          <p class="composer-note">从一个具体的问题开始，一步一步理清思路。</p>
+        </section>
+
+        <section id="view-plan" class="view content-view" aria-labelledby="plan-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">一步一步，向目标靠近</p><h1 id="plan-title">学习计划</h1></div><button class="text-button" id="plan-ai">AI 帮我安排 <span aria-hidden="true">↗</span></button></div>
+          <div class="segmented" aria-label="计划模式"><button id="normal-mode" aria-pressed="true">普通计划</button><button id="tree-mode" aria-pressed="false">任务树</button></div>
+          <div id="normal-plan" class="plan-layout">
+            <div class="calendar"><div class="calendar-heading"><button class="icon-button" id="previous-month" aria-label="上一个月">‹</button><h2 id="calendar-month"></h2><button class="icon-button" id="next-month" aria-label="下一个月">›</button></div><div class="calendar-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="calendar-days" class="calendar-days" aria-label="选择日期"></div><p class="calendar-legend"><span class="calendar-marker"></span>当天有安排</p></div>
+            <div class="day-plan"><div class="plan-tabs" role="tablist" aria-label="计划类型"><button data-kind="daily" role="tab" aria-selected="true">每日清单</button><button data-kind="goal" role="tab" aria-selected="false">阶段目标</button><button data-kind="review" role="tab" aria-selected="false">复盘记录</button></div><div class="section-heading"><h2 id="selected-date"></h2><button class="primary" id="add-task">＋ 添加</button></div><div id="task-progress" class="task-progress"></div><div id="task-list" class="task-list"></div></div>
+          </div>
+          <div id="tree-plan" hidden><div class="section-heading"><div><h2>英语阅读小目标</h2><p class="muted">用节点关系，展示长期任务的推进方式</p></div><button class="text-button" id="tree-ai">让 AI 帮我拆解 ↗</button></div><div class="tree-flow" aria-label="任务树"><button data-node="0" class="tree-node done"><small>已完成 ✓</small><strong>选好一篇短文</strong><span>找到适合自己的阅读材料</span></button><span class="tree-connector" aria-hidden="true">→</span><button data-node="1" class="tree-node current"><small>当前任务</small><strong>梳理文章结构</strong><span>每一段，试着用一句话概括</span></button><span class="tree-connector" aria-hidden="true">→</span><button data-node="2" class="tree-node"><small>下一步</small><strong>完成一次复盘</strong><span>整理陌生词与有效阅读方法</span></button></div><div class="node-detail" id="node-detail" aria-live="polite">当前任务：梳理文章结构。目标是用自己的话概括每段的主要意思。</div></div>
+        </section>
+
+        <section id="view-questionnaire" class="view content-view questionnaire-view" aria-labelledby="questionnaire-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">让学习更适合你</p><h1 id="questionnaire-title">先从了解你开始</h1><p class="muted">选择你的角色和当前目标，整理属于自己的学习方向。</p></div></div>
+          <form id="questionnaire-form"><fieldset><legend>你的角色是？</legend><div class="role-options"><label><input type="radio" name="role" value="学生" checked><span>学生<small>探索适合自己的学习方式</small></span></label><label><input type="radio" name="role" value="家长"><span>家长<small>更好地理解和陪伴孩子</small></span></label><label><input type="radio" name="role" value="老师"><span>老师<small>为教学找到更多灵感</small></span></label></div></fieldset><fieldset><legend>现在最想改善哪一方面？</legend><div class="choice-options"><label><input type="checkbox" name="focus" value="学习方法" checked>学习方法</label><label><input type="checkbox" name="focus" value="时间安排">时间安排</label><label><input type="checkbox" name="focus" value="复盘习惯">复盘习惯</label><label><input type="checkbox" name="focus" value="表达与沟通">表达与沟通</label></div></fieldset><label class="field-label" for="study-goal">给自己写一个小目标</label><textarea id="study-goal" rows="3" maxlength="200" placeholder="例如：本周读完一篇英语短文，并做一次复盘"></textarea><div class="form-footer"><span class="muted">从一个小目标开始</span><button class="primary" type="submit">保存问卷</button></div></form><div id="questionnaire-result" class="questionnaire-result" role="status" hidden></div>
+        </section>
+
+        <section id="view-report" class="view content-view" aria-labelledby="report-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">你的成长足迹</p><h1 id="report-title">星禾同学的报告</h1><p class="muted" id="report-role">学生用户</p></div><button class="text-button" id="report-reset">刷新</button></div>
+          <div class="growth"><div class="growth-identity"><img src="public/assets/badge-2.webp" alt="学习徽章" width="110" height="110"><div><p>成长等级 <strong>Lv. 2</strong></p><h2>学习新苗 · 银</h2><small>学习路上的每一小步，都值得记住</small></div></div><div class="growth-progress"><div><span>累计经验</span><strong>200 / 500 <small>XP</small></strong></div><progress value="200" max="500" aria-label="累计经验"></progress><p>下一个学习徽章，等你来点亮</p></div><details><summary>徽章收藏 <span>2 / 3</span><span>更多⌄</span></summary><div class="badge-shelf"><button class="icon-button" id="previous-badge" aria-label="上一个徽章">‹</button><div id="badge-stage"></div><button class="icon-button" id="next-badge" aria-label="下一个徽章">›</button></div></details></div>
+          <div class="report-metrics"><div><span>AI 对话</span><strong>24<small>次</small></strong></div><div><span>活跃天数</span><strong>12<small>天</small></strong></div><div><span>完成计划</span><strong>8<small>项</small></strong></div><div><span>最长连续</span><strong>5<small>天</small></strong></div></div>
+          <div class="section-heading"><h2>学习活动</h2><span class="muted">近 12 周</span></div><div class="heatmap" id="heatmap" aria-label="学习活动热力图"></div><p class="muted report-footnote">记录每一次投入，积累属于你的成长足迹。</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title"><form id="task-form"><div class="section-heading"><h2 id="task-dialog-title">添加安排</h2><button class="icon-button" type="button" id="close-task" aria-label="关闭添加安排">×</button></div><label class="field-label" for="task-title">标题</label><input id="task-title" type="text" required maxlength="80" placeholder="例如：整理今天的数学错题"><label class="field-label" for="task-goal">目标内容</label><textarea id="task-goal" rows="3" maxlength="200" placeholder="完成后，我希望能做到…"></textarea><label class="field-label" for="task-date">日期</label><input id="task-date" type="date" required><p class="muted">小目标越清晰，越容易迈出第一步。</p><div class="form-footer"><button class="text-button" type="button" id="cancel-task">取消</button><button class="primary" type="submit">添加到计划</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
